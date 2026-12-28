@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="background" x1="5" x2="60" y1="4" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55D9E7"/>
+      <stop offset="1" stop-color="#7252C7"/>
+    </linearGradient>
+    <linearGradient id="person" x1="22" x2="44" y1="23" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2D1B3"/>
+      <stop offset="1" stop-color="#BD806E"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h64v64H0z"/>
+  <circle cx="32" cy="25" r="13" fill="#402C4D"/>
+  <path fill="url(#person)" d="M18 25c0-9 5-15 14-15s14 6 14 15v6c0 8-6 14-14 14s-14-6-14-14v-6Z"/>
+  <path fill="#382943" d="M17 25c0-11 6-17 16-17 8 0 14 6 15 15-4-1-8-4-11-8-4 5-11 8-20 8v2Z"/>
+  <path fill="#3B2A45" d="M9 64c1-12 9-19 23-19s22 7 23 19H9Z"/>
+  <path fill="#fff" d="M24 28h2v2h-2zm14 0h2v2h-2z"/>
+  <path stroke="#8E4B59" stroke-linecap="round" stroke-width="1.5" d="M28 37c2 2 6 2 8 0"/>
+</svg>
