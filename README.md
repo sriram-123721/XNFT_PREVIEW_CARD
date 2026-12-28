@@ -1,59 +1,59 @@
 # NFT Preview Card Component
 
-A responsive static NFT preview card for **Equilibrium #3429**, created with plain HTML and CSS for the Crio task. There is no React, JavaScript application code, or runtime component framework. Vite is used only to serve the static page locally and create a production build.
+A responsive NFT preview card for **Equilibrium #3429**, implemented with plain HTML and CSS. There is no JavaScript, framework, bundler, or package manager required.
 
-## Run locally
+## View the page
 
-Requirements: Node.js and npm.
+Open `index.html` in a browser.
 
-```bash
-npm ci
-npm run dev
-```
-
-The page is served at [http://localhost:8081](http://localhost:8081), matching the supplied Cypress test URL. The Vite command uses a strict port so the server reports an error instead of silently switching ports if `8081` is occupied.
-
-Create a production build with:
+To run the supplied Cypress tests at `http://localhost:8081`, start Python's built-in static file server from this project directory:
 
 ```bash
-npm run build
+python -m http.server 8081
 ```
+
+On Windows, if the Python launcher is installed, this command also works:
+
+```powershell
+py -m http.server 8081
+```
+
+Then visit [http://localhost:8081](http://localhost:8081). The server is only needed for local testing; it is not part of the project.
 
 ## Project files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Complete semantic page markup, exact card copy, inline decorative icons, and Crio/GitHub footer links. |
+| `index.html` | Semantic page markup, exact card copy, inline decorative icons, and Crio/GitHub footer links. |
 | `style.css` | Global page styling, card layout, typography, responsive sizing, and hover/reduced-motion effects. |
 | `assets/equilibrium.svg` | Local illustration used as the card artwork. |
 | `assets/creator-avatar.svg` | Local illustration used as the creator portrait. |
-| `package.json` | Vite development and build commands; no application framework dependencies. |
 
 ## Implementation, approach, and logic
 
 ### HTML structure and required selectors
 
-The page uses a `.page` wrapper to center the card and footer. A semantic `<main class="card">` contains the artwork and NFT information. The card's sections use the required BEM-style class names:
+The `.page` wrapper centers the card and footer. A semantic `<main class="card">` contains the artwork and NFT information. The card's sections use the required class names:
 
 - `.card__images` contains the local artwork and decorative eye overlay.
 - `.card__title` wraps the `h1` title.
 - `.card__time` groups the ETH price and countdown, split into `.card__time-left` and `.card__time-right`.
 - `.card__creator` contains the avatar and creator attribution.
 
-The description has `id="info"`. The text is kept directly in the HTML so it renders without JavaScript and exactly matches the expected title, description, amount, and time remaining.
+The description has `id="info"`. The exact title, description, amount, and time remaining are written directly in the HTML, so the content is available without scripts.
 
 ### Styling and interaction
 
-The CSS centers a 350px maximum-width card on a deep navy background. The card has a blue surface, rounded edges, and a soft shadow. Its local square SVG artwork sits above the content. Hovering the artwork reveals a translucent cyan layer and eye icon; the illustration also scales slightly. No script is needed for this decorative interaction.
+The CSS centers a 350px maximum-width card on a deep navy background. The card has a blue surface, rounded edges, and a soft shadow. Local square SVG artwork sits above the content. Hovering over it reveals a translucent cyan layer and eye icon and slightly scales the artwork; CSS provides the effect without JavaScript.
 
-The Outfit typeface is loaded from Google Fonts and applied to the page. White is used for the title and creator name, muted blue for supporting information, and cyan for the ETH price and hover accents. Ethereum and clock indicators are inline SVG markup in the HTML.
+Outfit is loaded from Google Fonts and used across the page. White is used for the title and creator name, muted blue for supporting information, and cyan for the ETH price and hover accents. Ethereum and clock indicators are inline SVG markup.
 
-The card uses a fluid maximum width and remains within narrow viewports. Semantic landmarks and a level-one heading provide document structure. The main image has descriptive alternative text; the purely decorative avatar has empty alternative text. CSS honors reduced-motion preferences.
+The card uses a fluid maximum width to fit narrow viewports. Semantic landmarks and a level-one heading provide document structure. The main image has descriptive alternative text; the decorative avatar has empty alternative text. CSS honors reduced-motion preferences.
 
 ### Footer links
 
-The first footer anchor is the Crio link (`https://www.crio.do`) and the last is the GitHub profile (`https://www.github.com/sriram123721`). Both open in a new tab.
+The first footer anchor links to Crio (`https://www.crio.do`) and the last to the GitHub profile (`https://www.github.com/sriram123721`). Both open in a new tab.
 
-## Testing
+## Test coverage
 
-Start the local server with `npm run dev`, then run the supplied Cypress tests against `http://localhost:8081`. The static markup includes the required selectors and exact copy, and the footer links and Outfit font are configured for the assertions.
+The markup and styles provide the selectors, exact content, links, and Outfit font required by the supplied Cypress assertions. Run the Python static server above before executing those tests.
